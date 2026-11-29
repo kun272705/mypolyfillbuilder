@@ -1,5 +1,5 @@
 {
-  "name": "polyfill",
+  "name": "mypolyfillbuilder",
   "version": "1.0.1",
   "devDependencies": {
     "@swc/cli": "^0.8.1",
