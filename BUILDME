@@ -18,12 +18,12 @@ if [[ -f src/polyfill.js ]]; then
 
 	else
 
-		cp dst/polyfill.combined.js dst/polyfill.js
+		mv dst/polyfill.combined.js dst/polyfill.js
 
 	fi
 
 	rm dst/polyfill.optimized.js
-	rm dst/polyfill.combined.js
+	rm -f dst/polyfill.combined.js
 
 fi
 
