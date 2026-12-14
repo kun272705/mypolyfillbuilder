@@ -2,30 +2,26 @@
 
 set -euo pipefail
 
-if [[ -f src/polyfill.js ]]; then
+printf "Building src/polyfill.js\n"
 
-	printf "Building src/polyfill.js\n"
+mkdir -p dst/
 
-	mkdir -p dst/
+npx swc -C env.mode=entry -C env.coreJs=3.51.0 src/polyfill.js -o dst/polyfill.optimized.js
 
-	npx swc -C env.mode=entry -C env.coreJs=3.51.0 src/polyfill.js -o dst/polyfill.optimized.js
+npx rolldown dst/polyfill.optimized.js -o dst/polyfill.combined.js -f iife
 
-	npx rolldown dst/polyfill.optimized.js -o dst/polyfill.combined.js -f iife
+if [[ "${MODE:-development}" == production ]]; then
 
-	if [[ "${MODE:-development}" == production ]]; then
+	npx terser dst/polyfill.combined.js -c -o dst/polyfill.js
 
-		npx terser dst/polyfill.combined.js -c -o dst/polyfill.js
+else
 
-	else
-
-		mv dst/polyfill.combined.js dst/polyfill.js
-
-	fi
-
-	rm dst/polyfill.optimized.js
-	rm -f dst/polyfill.combined.js
+	mv dst/polyfill.combined.js dst/polyfill.js
 
 fi
+
+rm dst/polyfill.optimized.js
+rm -f dst/polyfill.combined.js
 
 printf "Done\n"
 
